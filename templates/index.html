@@ -1,0 +1,36 @@
+<!-- main page (form, results and so on) -->
+ <!DOCTYPE html>
+ <html>
+    <head>
+        <title>Ascii-Art Web</title>
+    </head>
+    <body>
+        <h1>Ascii-Art Web</h1>
+
+
+        <!-- Form -->
+         <form action="/ascii-art" method="post">
+            <label> Text: </label>
+            <input type="text" name="text">
+
+            <br><br>
+
+            <label> Choose banner: </label>
+            <select name="banner">
+                <option value="standard">Standard</option>
+                <option value="shadow">Shadow</option>          
+                <option value="thinkertoy">Thinkertoy</option>
+                <option value="thinkertoys">Thinkertoys</option>
+            </select>
+
+            <br><br>
+
+            <button type="submit">Generate Art</button>
+         </form>
+
+         <hr>
+         <!-- Results -->
+          <pre>{{.Result}}  </pre>
+    </body>
+ </html>
+
