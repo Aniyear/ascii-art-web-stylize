@@ -16,6 +16,18 @@ The server is written in Go and uses HTML templates for the web page.
 - **Error Handling**: Comprehensive error handling for invalid inputs and corrupted files
 
 ---
+## Implementation details
+
+1. Read the input text and split it into lines.
+2. Validate that all characters are within printable ASCII (32–126).
+3. Load the chosen banner file from `/banners` (standard, shadow, thinkertoy).
+4. For each character in the input:
+   - Calculate its ASCII code.
+   - Map it to the corresponding ASCII art lines in the banner file.
+   - Append to the output line by line.
+5. Return the full ASCII art string to the template.
+
+---
 
 ## Authors
 - Aniyar Baibossyn
