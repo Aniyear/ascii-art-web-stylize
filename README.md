@@ -52,7 +52,7 @@ ascii-art-web/
 ├── processor/      # ASCII art logic
 │   └── processor.go
 │   └── printing.go
-├── static/      # ASCII art logic
+├── static/      
 │   └── css/
 │       └── style.css
 ├── main.go
