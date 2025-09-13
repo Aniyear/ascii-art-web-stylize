@@ -1,36 +1,38 @@
-<!-- main page (form, results and so on) -->
- <!DOCTYPE html>
- <html>
+    <!DOCTYPE html>
+    <html lang="en">
+
     <head>
-        <title>Ascii-Art Web</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>ASCII-ART WEB</title>
+        <link rel="stylesheet" href="/static/css/style.css">
     </head>
+
     <body>
-        <h1>Ascii-Art Web</h1>
-
-
-        <!-- Form -->
-         <form action="/ascii-art" method="post">
-            <label> Text: </label>
-            <input type="text" name="text">
-
-            <br><br>
-
-            <label> Choose banner: </label>
-            <select name="banner">
-                <option value="standard">Standard</option>
-                <option value="shadow">Shadow</option>          
-                <option value="thinkertoy">Thinkertoy</option>
-                <option value="thinkertoys">Thinkertoys</option>
-            </select>
-
-            <br><br>
-
-            <button type="submit">Generate Art</button>
-         </form>
-
-         <hr>
-         <!-- Results -->
-          <pre>{{.Result}}  </pre>
+        <div class="wrapper">
+            <header>
+                <div class="container">
+                <span class="logo"><a href="/">Ascii art</a></span>
+                <nav>
+                    <ul>
+                        <li class="active"><a href="/">Home</a></li>
+                        <li class="btn"><a href="/generator">Generator</a></li>
+                        <!-- <li><a href="#">About Us</a></li>
+                        <li class="btn"><a href="#">Contact Us</a></li> -->
+                    </ul>
+                </nav>
+                </div>
+            </header>    
+            <div class="hero container">
+                <div class="hero--info">
+                    <h2>Ascii-Art</h2>
+                    <h1>Converting the simple text into the Ascii-Art! </h1>
+                    <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Sit, vero, sapiente recusandae commodi libero adipisci dignissimos amet saepe dolorum harum voluptatum mollitia quo possimus eveniet, aliquam quod reiciendis at veritatis.</p>
+                    <button class="btn" onclick="window.location.href='/generator'">Let's Generate</button>
+                </div>  
+                <img src="../static/img/ascii-art.png" alt="Ascii-Art">
+            </div>
+        </div>  
     </body>
- </html>
 
+    </html>
