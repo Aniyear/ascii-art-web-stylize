@@ -1,24 +1,24 @@
 package processor
 
 import (
-	// "crypto/sha256"
+	"crypto/sha256"
 	"fmt"
 	"os"
 	"strings"
 )
 
-// func hashFile(fileName string) string {
-// 	fullFilePath := "./banners/" + fileName + ".txt"
+func hashFile(fileName string) string {
+	fullFilePath := "./banners/" + fileName + ".txt"
 
-// 	fileContent, err := os.ReadFile(fullFilePath) 
-// 	if err != nil {
-// 		fmt.Printf("Error: Could not read file '%s' into memory. Details: %v\n", fullFilePath, err)
-// 		os.Exit(1)
-// 	}
+	fileContent, err := os.ReadFile(fullFilePath) 
+	if err != nil {
+		fmt.Printf("Error: Could not read file '%s' into memory. Details: %v\n", fullFilePath, err)
+		os.Exit(1)
+	}
 
-// 	hashInBytesArray := sha256.Sum256(fileContent)
-// 	return fmt.Sprintf("%x", hashInBytesArray)
-// }
+	hashInBytesArray := sha256.Sum256(fileContent)
+	return fmt.Sprintf("%x", hashInBytesArray)
+}
 
 func ConvertAscii(str, artStyle string) (string, error) {
 	str = strings.ReplaceAll(str, "\\n", "\n")
@@ -35,15 +35,15 @@ func ConvertAscii(str, artStyle string) (string, error) {
 	}
 	
 	// STYLE PROCESSING
-	// expected := map[string]string{ // hashing the files
-	// 	"standard":   "e194f1033442617ab8a78e1ca63a2061f5cc07a3f05ac226ed32eb9dfd22a6bf",
-	// 	"shadow":     "26b94d0b134b77e9fd23e0360bfd81740f80fb7f6541d1d8c5d85e73ee550f73",
-	// 	"thinkertoy": "64285e4960d199f4819323c4dc6319ba34f1f0dd9da14d07111345f5d76c3fa3",
-	// }
+	expected := map[string]string{ // hashing the files
+		"standard":   "e194f1033442617ab8a78e1ca63a2061f5cc07a3f05ac226ed32eb9dfd22a6bf",
+		"shadow":     "26b94d0b134b77e9fd23e0360bfd81740f80fb7f6541d1d8c5d85e73ee550f73",
+		"thinkertoy": "64285e4960d199f4819323c4dc6319ba34f1f0dd9da14d07111345f5d76c3fa3",
+	}
 
-	// if expected[artStyle] != hashFile(artStyle) {
-	// 	return "Error, the " + artStyle + ".txt was changed!"
-	// }
+	if expected[artStyle] != hashFile(artStyle) {
+		return "", fmt.Errorf("The text banner was changed!")
+	}
 
 	content, err := os.ReadFile("./banners/" + artStyle + ".txt")
 	if err != nil {
