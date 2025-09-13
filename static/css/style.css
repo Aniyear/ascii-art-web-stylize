@@ -194,7 +194,7 @@ header nav ul li.active::after{
 
 .genbut {
     display: flex;
-  justify-content: center; /* по центру по горизонтали */
+  justify-content: center; 
   align-items: center;  
 }
 
