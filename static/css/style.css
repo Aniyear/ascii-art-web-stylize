@@ -249,6 +249,14 @@ header nav ul li.active::after{
     outline: none;
 } */
 
+#text {
+    background-color: black;
+    color: lime;
+    font-family: "Bitcount Grid Single", system-ui;
+    font-optical-sizing: auto;
+    font-weight: 300;
+}
+
 .radio-group {
   display: flex;
   gap: 15px;
@@ -294,7 +302,7 @@ header nav ul li.active::after{
     border-radius: 15px;
     font-family: monospace;
     white-space: pre;
-    overflow-x: auto;           /* включаем горизонтальный скролл */
+    overflow-x: auto;           
     overflow-y: auto;
 }
 
