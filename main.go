@@ -12,20 +12,27 @@ var tmpl *template.Template
 
 func main() {
 	var err error
-	tmpl, err = template.ParseFiles("templates/index.html")
+
+	tmpl, err = template.ParseGlob("templates/*.html")
 	if err != nil {
 		log.Fatalf("Error loading template: %v", err)
 	}
 
 	http.HandleFunc("/", homeHandler)
+	http.HandleFunc("/generator", generatorHandler)
 	http.HandleFunc("/ascii-art", asciiArtHandler)
+	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
 
-	fmt.Println("Server running at http://localhost:8080/ascii-art/")
+	fmt.Println("Server running at http://localhost:8080/")
 	http.ListenAndServe(":8080", nil)
 }
 
 func homeHandler(w http.ResponseWriter, r *http.Request) {
-	tmpl.Execute(w, nil) // just show the template with no data yet
+	tmpl.ExecuteTemplate(w,"index.html", nil) // just show the template with no data yet
+}
+
+func generatorHandler(w http.ResponseWriter, r *http.Request) {
+	tmpl.ExecuteTemplate(w, "generator.html", nil)
 }
 
 func asciiArtHandler(w http.ResponseWriter, r *http.Request) {
@@ -63,13 +70,16 @@ func asciiArtHandler(w http.ResponseWriter, r *http.Request) {
     }
 
     data := struct {
+		Text string
+		Banner string
         Result string
     }{
+		Text: text,
+		Banner: artStyle,
         Result: out,
     }
 
-    // Рендерим шаблон
-    err = tmpl.Execute(w, data)
+    err = tmpl.ExecuteTemplate(w, "generator.html", data)
     if err != nil {
         http.Error(w, "Internal Server Error", http.StatusInternalServerError)
         return
