@@ -28,7 +28,7 @@ func main() {
 }
 
 func homeHandler(w http.ResponseWriter, r *http.Request) {
-	tmpl.ExecuteTemplate(w,"index.html", nil) // just show the template with no data yet
+	tmpl.ExecuteTemplate(w,"index.html", nil) 
 }
 
 func generatorHandler(w http.ResponseWriter, r *http.Request) {
