@@ -57,7 +57,6 @@ func asciiArtHandler(w http.ResponseWriter, r *http.Request) {
 
 	out, err := processor.ConvertAscii(text, artStyle)
     if err != nil {
-        // Теперь можно разруливать разные ошибки
         switch err.Error() {
         case "Invalid characters!":
             http.Error(w, err.Error(), http.StatusBadRequest)
