@@ -112,8 +112,11 @@ header nav ul li.active::after{
     font-family: "Bitcount Grid Single", system-ui;
     font-optical-sizing: auto;
     font-weight: 400;
-    color: lime;
+    background-color: lime;
+    color: black;
     font-size: 20px;
+    width: fit-content;
+    padding: 0 5px;
 }
 
 .hero--info h1 {
