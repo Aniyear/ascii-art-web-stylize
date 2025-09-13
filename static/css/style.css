@@ -162,7 +162,7 @@ header nav ul li.active::after{
     position: absolute;
     top: 50px;
     right: -100px;
-    border-radius: 50px;
+    /* border-radius: 50px; */
 }
 
 /* FORM */
