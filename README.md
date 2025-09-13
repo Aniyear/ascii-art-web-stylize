@@ -50,7 +50,7 @@ The server is written in Go and uses HTML templates for the web page.
 
 3. Open in browser:
    ```
-   http://localhost:8080/ascii-art/
+   http://localhost:8080/
    ```
 
 ---
