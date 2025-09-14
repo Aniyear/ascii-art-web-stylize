@@ -308,6 +308,7 @@ header nav ul li.active::after{
 
 .ascii-output {
     margin-top: 30px;
+    /* font-size: 10px; */
     background: black;
     color: lime;
     padding: 20px;
@@ -323,13 +324,11 @@ header nav ul li.active::after{
     max-width: 65%;
     }
 
-     header nav {
-        margin-top: 50px;
-        float: none;
-        width: 25%;
+    body {
+        font-size: 16px;
     }
 
-    body {
+    .ascii-output {
         font-size: 16px;
     }
 }
@@ -338,6 +337,12 @@ header nav ul li.active::after{
     .hero img {
     max-width: 50%;
 }
+
+    header nav {
+        margin-top: 50px;
+        float: none;
+        width: 25%;
+    }
 }
 
 @media (max-width: 1400px) {
@@ -358,6 +363,10 @@ header nav ul li.active::after{
         display: flex;
         justify-content: space-between;
         z-index: 2;
+    }
+
+    .ascii-output {
+        font-size: 10px;
     }
 }
 
@@ -395,6 +404,10 @@ header nav ul li.active::after{
     .form {
         margin: 0 0 0 0;
     }
+
+    .ascii-output {
+        font-size: 8px;
+    }
 }
 
 @media (max-width: 700px) {
@@ -424,12 +437,16 @@ header nav ul li.active::after{
         font-size: 30px;
     }
 
-    .hero--info h1 {
-        font-size: 30px;
+    .hero--info h2 {
+        font-size: 10px;
     }
 
     .hero--info h1 {
-        font-size: 12px;
+        font-size: 15px;
+    }
+    
+    .hero--info p {
+        font-size: 10px;
     }
 
     header nav ul li:not(.btn) a{
@@ -448,6 +465,9 @@ header nav ul li.active::after{
         font-size: 30px;
     }
     
+    .ascii-output {
+        font-size: 5px;
+    }
 }
 @media (max-width: 600px) {
     
