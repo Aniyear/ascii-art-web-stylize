@@ -28,7 +28,13 @@
             <p>Enter your text and choose a style to generate ASCII art!</p>
             
             <form action="/ascii-art" method="post">
-                <label for="text">Your Text:</label><br>
+                <label for="text">Your Text:</label>
+                {{if .Error}} 
+                <div class="error">
+                  <p style="color: red"> {{ .Error}}</p>
+                </div>
+                {{end}}
+                <br>
                 <textarea id="text" name="text" rows="5" placeholder="Write something...">{{.Text}}</textarea><br><br>
                 
                 <label for="banner">Choose Banner:</label><br>

@@ -45,38 +45,44 @@ func asciiArtHandler(w http.ResponseWriter, r *http.Request) {
 	text := r.FormValue("text")
 	artStyle := r.FormValue("banner")
 
+	data := struct {
+		Text string
+		Banner string
+		Result string
+		Error string
+	}{
+		Text: text,
+		Banner: artStyle,
+	}
+
 	if text == "" {
-		http.Error(w, "Text input cannot be empty", http.StatusBadRequest)
-		return
+		data.Error = "Text input cannot be empty"
+		tmpl.ExecuteTemplate(w, "generator.html", data)
+		return 
 	}
 
 	if artStyle != "standard" && artStyle != "shadow" && artStyle != "thinkertoy" {
-	    http.Error(w, "Banner not found", http.StatusNotFound)
-	    return
+	    data.Error = "Banner not found or not chosen!"
+		tmpl.ExecuteTemplate(w, "generator.html", data)
+		return 
 	}
 
 	out, err := processor.ConvertAscii(text, artStyle)
     if err != nil {
         switch err.Error() {
-        case "Invalid characters!":
-            http.Error(w, err.Error(), http.StatusBadRequest)
+        case "Invalid characters! Only latin characters allowed!":
+			data.Error = err.Error()
         case "cannot read banner file":
-            http.Error(w, err.Error(), http.StatusInternalServerError)
+			data.Error = err.Error()	
         default:
-            http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+            data.Error = "Internal Server Error"
         }
+		tmpl.ExecuteTemplate(w, "generator.html", data)
         return
     }
 
-    data := struct {
-		Text string
-		Banner string
-        Result string
-    }{
-		Text: text,
-		Banner: artStyle,
-        Result: out,
-    }
+	data.Result = out
+
 
     err = tmpl.ExecuteTemplate(w, "generator.html", data)
     if err != nil {

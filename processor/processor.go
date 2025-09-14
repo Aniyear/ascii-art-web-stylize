@@ -26,7 +26,7 @@ func ConvertAscii(str, artStyle string) (string, error) {
 	var result string
 
 	if !isValid(str) {
-		return "", fmt.Errorf("Invalid characters!")
+		return "", fmt.Errorf("Invalid characters! Only latin characters allowed!")
 	}
 
 	trimmedInput := strings.Trim(strings.Join(input, ""), "\n")
